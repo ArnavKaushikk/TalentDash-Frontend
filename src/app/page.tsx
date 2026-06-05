@@ -1,65 +1,77 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export default function HomePage() {
-  const [company, setCompany] = useState("");
-
   return (
-    <main className="min-h-screen p-8">
-      <h1 className="text-4xl font-bold">
-        TalentDash Frontend
-      </h1>
+    <div className="space-y-12">
 
-      <p className="mt-4 text-gray-600">
-        Backend API Testing Dashboard
-      </p>
+      <section className="py-20 text-center">
+        <h1 className="text-6xl font-bold tracking-tight text-[#222222]">
+          TalentDash
+        </h1>
 
-      <div className="mt-8 flex flex-col gap-4">
-        <Link
-          href="/salaries"
-          className="rounded border p-4 hover:bg-gray-100"
-        >
-          View Salaries
-        </Link>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-[#717171]">
+          Explore compensation benchmarks,
+          compare salary records,
+          and contribute salary insights
+          through a unified platform.
+        </p>
 
-        <select
-          value={company}
-          onChange={(e) => setCompany(e.target.value)}
-          className="rounded border p-2"
+        <div className="mt-10 flex justify-center gap-4">
+          <Button asChild>
+            <Link href="/salaries">
+              View Salaries
+            </Link>
+          </Button>
 
-        >
-          <option value="" style={{ color: "black" }}>Select Company</option>
-          <option value="google" style={{ color: "black" }}>Google</option>
-          <option value="amazon" style={{ color: "black" }}>Amazon</option>
-          <option value="meta" style={{ color: "black" }}>Meta</option>
-          <option value="microsoft" style={{ color: "black" }}>Microsoft</option>
-          <option value="flipkart" style={{ color: "black" }}>Flipkart</option>
-          <option value="nvidia" style={{ color: "black" }}>NVIDIA</option>
-        </select>
+          <Button
+            variant="outline"
+            asChild
+          >
+            <Link href="/companies">
+              Explore Companies
+            </Link>
+          </Button>
+        </div>
+      </section>
 
-        <Link
-          href={company ? `/companies/${company}` : "/"}
-          className="rounded border p-4 hover:bg-gray-100"
-        >
-          View Company
-        </Link>
+      <section className="grid gap-6 md:grid-cols-3">
 
-        <Link
-          href="/compare"
-          className="rounded border p-4 hover:bg-gray-100"
-        >
-          Compare Salaries
-        </Link>
+        <Card className="p-6">
+          <h2 className="mb-2 text-xl font-semibold">
+            Salaries
+          </h2>
 
-        <Link
-  href="/ingest"
-  className="rounded border p-4"
->
-  Submit Salary
-</Link>
-      </div>
-    </main>
+          <p className="text-sm text-[#717171]">
+            Browse salary records across
+            companies, locations and levels.
+          </p>
+        </Card>
+
+        <Card className="p-6">
+          <h2 className="mb-2 text-xl font-semibold">
+            Companies
+          </h2>
+
+          <p className="text-sm text-[#717171]">
+            View company compensation
+            distributions and salary trends.
+          </p>
+        </Card>
+
+        <Card className="p-6">
+          <h2 className="mb-2 text-xl font-semibold">
+            Compare
+          </h2>
+
+          <p className="text-sm text-[#717171]">
+            Compare compensation packages
+            side by side.
+          </p>
+        </Card>
+
+      </section>
+    </div>
   );
 }

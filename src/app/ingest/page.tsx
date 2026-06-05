@@ -2,23 +2,33 @@
 
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+import { Input } from "@/components/ui/input";
+
+import { Label } from "@/components/ui/label";
+
 export default function IngestPage() {
   const [form, setForm] = useState({
     company: "",
     role: "",
-    level: "L4",
+    level: "",
     location: "",
-    currency: "INR",
-    experience_years: 0,
-    base_salary: 0,
-    bonus: 0,
-    stock: 0,
-    source:"CONTRIBUTOR",
-    confidence_score: 1.0
+    currency: "",
+    experience_years: "",
+    base_salary: "",
+    bonus: "",
+    stock: "",
   });
 
-  const [message, setMessage] =
-    useState("");
+  const [message, setMessage] = useState("");
 
   async function handleSubmit(
     e: React.FormEvent
@@ -27,14 +37,39 @@ export default function IngestPage() {
 
     try {
       const res = await fetch(
-        "http://localhost:3000/api/ingest-salary",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/ingest-salary`,
         {
           method: "POST",
           headers: {
             "Content-Type":
               "application/json",
           },
-          body: JSON.stringify(form),
+          body: JSON.stringify({
+            company: form.company,
+            role: form.role,
+            level: form.level,
+            location: form.location,
+            currency: form.currency,
+
+            experience_years: Number(
+              form.experience_years
+            ),
+
+            base_salary: Number(
+              form.base_salary
+            ),
+
+            bonus: Number(
+              form.bonus || 0
+            ),
+
+            stock: Number(
+              form.stock || 0
+            ),
+
+            source: "CONTRIBUTOR",
+            confidence_score: 1.0,
+          }),
         }
       );
 
@@ -45,6 +80,18 @@ export default function IngestPage() {
           "Salary submitted successfully!"
         );
 
+        setForm({
+          company: "",
+          role: "",
+          level: "",
+          location: "",
+          currency: "",
+          experience_years: "",
+          base_salary: "",
+          bonus: "",
+          stock: "",
+        });
+
         console.log(data);
       } else {
         setMessage(
@@ -54,6 +101,7 @@ export default function IngestPage() {
       }
     } catch (error) {
       console.error(error);
+
       setMessage(
         "Failed to connect to server"
       );
@@ -61,170 +109,213 @@ export default function IngestPage() {
   }
 
   return (
-    <main className="p-8 max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">
-        Submit Salary
-      </h1>
+    <div className="max-w-4xl mx-auto space-y-6">
+      <div>
+        <h1 className="text-4xl font-bold text-[#222222]">
+          Submit Salary
+        </h1>
+
+        <p className="mt-2 text-[#717171]">
+          Contribute compensation
+          information to TalentDash.
+        </p>
+      </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4"
+        className="space-y-6"
       >
-        <input
-          placeholder="Company"
-          className="border p-2 w-full"
-          value={form.company}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              company:
-                e.target.value,
-            })
-          }
-        />
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              Company Information
+            </CardTitle>
+          </CardHeader>
 
-        <input
-          placeholder="Role"
-          className="border p-2 w-full"
-          value={form.role}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              role: e.target.value,
-            })
-          }
-        />
+          <CardContent className="space-y-4">
+            <div>
+              <Label>Company</Label>
 
-        <select
-          className="border p-2 w-full"
-          value={form.level}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              level: e.target.value,
-            })
-          }
-        >
-          <option>L3</option>
-          <option>L4</option>
-          <option>L5</option>
-          <option>L6</option>
-          <option>SDE_I</option>
-          <option>SDE_II</option>
-          <option>SDE_III</option>
-          <option>STAFF</option>
-          <option>PRINCIPAL</option>
-          <option>IC4</option>
-          <option>IC5</option>
-        </select>
+              <Input
+                value={form.company}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    company:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
 
-        <input
-          placeholder="Location"
-          className="border p-2 w-full"
-          value={form.location}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              location:
-                e.target.value,
-            })
-          }
-        />
+            <div>
+              <Label>Role</Label>
 
-        <select
-          className="border p-2 w-full"
-          value={form.currency}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              currency:
-                e.target.value,
-            })
-          }
-        >
-          <option>INR</option>
-          <option>USD</option>
-          <option>GBP</option>
-          <option>EUR</option>
-        </select>
+              <Input
+                value={form.role}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    role: e.target.value,
+                  })
+                }
+              />
+            </div>
 
-        <input
-          type="number"
-          placeholder="Experience Years"
-          className="border p-2 w-full"
-          value={
-            form.experience_years
-          }
-          onChange={(e) =>
-            setForm({
-              ...form,
-              experience_years:
-                Number(
-                  e.target.value
-                ),
-            })
-          }
-        />
+            <div>
+              <Label>Level</Label>
 
-        <input
-          type="number"
-          placeholder="Base Salary"
-          className="border p-2 w-full"
-          value={form.base_salary}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              base_salary:
-                Number(
-                  e.target.value
-                ),
-            })
-          }
-        />
+              <Input
+                value={form.level}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    level:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+          </CardContent>
+        </Card>
 
-        <input
-          type="number"
-          placeholder="Bonus"
-          className="border p-2 w-full"
-          value={form.bonus}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              bonus: Number(
-                e.target.value
-              ),
-            })
-          }
-        />
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              Location & Experience
+            </CardTitle>
+          </CardHeader>
 
-        <input
-          type="number"
-          placeholder="Stock"
-          className="border p-2 w-full"
-          value={form.stock}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              stock: Number(
-                e.target.value
-              ),
-            })
-          }
-        />
+          <CardContent className="space-y-4">
+            <div>
+              <Label>Location</Label>
 
-        <button
+              <Input
+                value={form.location}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    location:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+
+            <div>
+              <Label>Currency</Label>
+
+              <Input
+                value={form.currency}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    currency:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+
+            <div>
+              <Label>
+                Experience Years
+              </Label>
+
+              <Input
+                type="number"
+                value={
+                  form.experience_years
+                }
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    experience_years:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              Compensation
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent className="space-y-4">
+            <div>
+              <Label>
+                Base Salary
+              </Label>
+
+              <Input
+                type="number"
+                value={
+                  form.base_salary
+                }
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    base_salary:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+
+            <div>
+              <Label>Bonus</Label>
+
+              <Input
+                type="number"
+                value={form.bonus}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    bonus:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+
+            <div>
+              <Label>Stock</Label>
+
+              <Input
+                type="number"
+                value={form.stock}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    stock:
+                      e.target.value,
+                  })
+                }
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Button
           type="submit"
-          className="border px-4 py-2 rounded"
+          className="w-full"
         >
-          Submit
-        </button>
+          Submit Salary
+        </Button>
       </form>
 
       {message && (
-        <p className="mt-4">
-          {message}
-        </p>
+        <Card>
+          <CardContent className="pt-6">
+            {message}
+          </CardContent>
+        </Card>
       )}
-    </main>
+    </div>
   );
 }
